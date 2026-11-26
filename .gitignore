@@ -1,0 +1,19 @@
+
+# Generated data files
+superstore_clean.csv
+superstore.db
+Sample - Superstore.csv
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
