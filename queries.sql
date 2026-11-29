@@ -1,7 +1,4 @@
 -- Queries for the Superstore analysis.
--- Open superstore.db (table: orders) in DB Browser for SQLite and run
--- one query at a time. Needs SQLite 3.25+ for the window functions.
-
 
 -- 1. Overall numbers
 SELECT ROUND(SUM(sales),2)  AS total_sales,
@@ -58,7 +55,6 @@ FROM monthly
 ORDER BY order_month;
 
 -- 3b. Best and worst month, biggest jump and drop.
--- The biggest jump (Mar 2014) looks huge only because Feb 2014 was tiny.
 WITH monthly AS (
   SELECT order_month, SUM(sales) AS sales FROM orders GROUP BY order_month
 ), g AS (
@@ -192,7 +188,6 @@ ORDER BY gap_in_points;
 
 
 -- 8. How much of revenue comes from the top 3 sub-categories?
--- cumulative_share_pct on the third row is the answer.
 SELECT sub_category,
        ROUND(SUM(sales),2) AS sales,
        ROUND(SUM(sales)*100.0/SUM(SUM(sales)) OVER (),2) AS share_pct,
