@@ -1,8 +1,5 @@
 """Load the Superstore CSV, check data quality, add a few helper columns,
 and save two things: a CSV for Power BI and a SQLite database for the SQL.
-
-Usage:
-    python clean_and_load.py "Sample - Superstore.csv"
 """
 import sys
 import sqlite3
@@ -10,14 +7,12 @@ import pandas as pd
 
 path = sys.argv[1] if len(sys.argv) > 1 else "Sample - Superstore.csv"
 
-# This copy of the file isn't UTF-8, so latin-1 is needed to read it.
 df = pd.read_csv(path, encoding="latin-1")
 
 print(f"Rows read:       {len(df)}")
 print(f"Missing values:  {int(df.isna().sum().sum())}")
 print(f"Duplicate rows:  {int(df.duplicated().sum())}")
 
-# snake_case column names are easier to work with in SQL
 df.columns = [c.strip().replace(" ", "_").replace("-", "_").lower() for c in df.columns]
 
 df = df.drop_duplicates()
